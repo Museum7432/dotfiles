@@ -2,11 +2,16 @@
 {
   imports = [
     ./packages.nix
+    # we should just disable the laptop display one time per startup if the second display is connected.
+    # kanshi have problem with the current setup.
+    # use nwg-displays manually instead
+    # ./kanshi.nix
     ../common/sway.nix
     ../common/shell.nix
     ../common/theme.nix
     ../common/impermanence
     ../common/use_wayland.nix
+    ../common/nix-helper.nix
   ];
 
   home.username = "arch";

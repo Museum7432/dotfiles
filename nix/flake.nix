@@ -65,6 +65,10 @@
           ];
       };
 
+
+      # since nix decide which flake to use based on hostname
+      DESKTOP-E4VGZPX = self.nixosConfigurations.laptop;
+
     };
 
   };

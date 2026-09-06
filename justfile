@@ -1,7 +1,7 @@
 # nix doesn't allow relative path during pure build
 prep:
     mkdir -p .build /var/tmp/nixos-vmtest-persist
-    ln -sf /var/tmp/nixos-vmtest-persist .build/persist
+    # ln -sf /var/tmp/nixos-vmtest-persist .build/persist
 
 build_vm: prep
     cd .build && nix build ../nix#nixosConfigurations.vmtest.config.system.build.vm

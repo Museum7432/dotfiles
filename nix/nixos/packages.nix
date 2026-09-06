@@ -9,5 +9,11 @@
     git
     ncdu
     compsize
+    lnav
+    pciutils
+    usbutils
+    tree
+    just
+    vulkan-tools
   ];
 }

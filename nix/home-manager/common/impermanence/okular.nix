@@ -6,9 +6,9 @@
 
   home.persistence."/persist/okular" = {
     files = [
-      ".config/okularpartrc"
-      ".config/okularrc"
-      ".config/okular-generator-popplerrc"
+      { file = ".config/okularpartrc"; method = "symlink";}
+      { file = ".config/okularrc"; method = "symlink";}
+      { file = ".config/okular-generator-popplerrc"; method = "symlink";}
     ];
   };
 

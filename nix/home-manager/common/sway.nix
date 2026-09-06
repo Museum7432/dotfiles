@@ -29,6 +29,13 @@
 
       include ${config.xdg.configHome}/sway/bindings/basic
       include ${config.xdg.configHome}/sway/ui/application_defaults
+
+      output HDMI-A-1 resolution 1920x1080@60Hz subpixel rgb scale_filter smart allow_tearing on position 0,0
+      output eDP-1 resolution 1920x1080@60Hz subpixel rgb scale_filter smart allow_tearing on
+
+      # disable the laptop screen if the second screen is detected
+      exec "(swaymsg -t get_outputs | grep HDMI-A-1) && swaymsg output eDP-1 disable"
+
     '';
   };
 

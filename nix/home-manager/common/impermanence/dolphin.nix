@@ -5,28 +5,32 @@
     kdePackages.qtsvg
     kdePackages.baloo
     kdePackages.ark
+    kdePackages.ffmpegthumbs
+    kdePackages.kio-extras
+    kdePackages.kimageformats
+    kdePackages.kdegraphics-thumbnailers
   ];
 
   programs.plasma.enable = true;
 
-  programs.plasma.configFile."dolphinrc" = {
-    "ContentDisplay"."UsePermissionsFormat" = "CombinedFormat";
+  # programs.plasma.configFile."dolphinrc" = {
+  #   "ContentDisplay"."UsePermissionsFormat" = "CombinedFormat";
 
-    "DetailsMode"."ExpandableFolders" = false;
+  #   "DetailsMode"."ExpandableFolders" = false;
 
-    "General"."FilterBar" = true;
-    "General"."OpenExternallyCalledFolderInNewTab" = true;
-    "General"."ShowFullPathInTitlebar" = true;
+  #   "General"."FilterBar" = true;
+  #   "General"."OpenExternallyCalledFolderInNewTab" = true;
+  #   "General"."ShowFullPathInTitlebar" = true;
 
-    "InformationPanel"."dateFormat" = "ShortFormat";
+  #   "InformationPanel"."dateFormat" = "ShortFormat";
 
-    "KFileDialog Settings"."Places Icons Auto-resize" = false;
-    "KFileDialog Settings"."Places Icons Static Size" = 22;
+  #   "KFileDialog Settings"."Places Icons Auto-resize" = false;
+  #   "KFileDialog Settings"."Places Icons Static Size" = 22;
 
-    "MainWindow"."MenuBar" = "Disabled";
+  #   "MainWindow"."MenuBar" = "Disabled";
 
-    "PreviewSettings"."Plugins" = "appimagethumbnail,audiothumbnail,glycin-heif,blenderthumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,directorythumbnail,fontthumbnail,pothumbnail,heif,imagethumbnail,glycin-image-rs,jpegthumbnail,glycin-jxl,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,mobithumbnail,opendocumentthumbnail,gsthumbnail,rawthumbnail,glycin-svg,svgthumbnail,ffmpegthumbs";
-  };
+  #   "PreviewSettings"."Plugins" = "appimagethumbnail,audiothumbnail,glycin-heif,blenderthumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,directorythumbnail,fontthumbnail,pothumbnail,heif,imagethumbnail,glycin-image-rs,jpegthumbnail,glycin-jxl,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,mobithumbnail,opendocumentthumbnail,gsthumbnail,rawthumbnail,glycin-svg,svgthumbnail,ffmpegthumbs";
+  # };
 
   # indexing files
   programs.plasma.configFile."baloofilerc" = {
@@ -49,18 +53,27 @@
       ".local/share/RecentDocuments"
     ];
     files = [
-      ".config/baloofileinformationrc"
+      # kde apps use atomic write to write the config (aka mv into place)
+      # but if this files is a bind-mounted file, this will fail (renaming over it will fail)
+      # also touch these files after build, as they will be dangling symlink after create
+      # and these app won't create those file
+      # this manual is unavoidable unless kde apps write their files to thier own folder instead of just dumping it in .congfig
 
-      ".local/state/dolphinstaterc"
-      ".local/share/user-places.xbel"
-      ".local/share/user-places.xbel.bak"
-      ".local/share/user-places.xbel.tbcache"
+      { file = ".config/baloofileinformationrc"; method = "symlink";}
 
-      ".config/mimeapps.list"
+      # for remember windows position, we don't need it
+      # ".local/state/dolphinstaterc"
 
-      ".config/filetypesrc"
+      { file = ".config/dolphinrc"; method = "symlink";}
 
-      ".config/kdeglobals"
+
+      { file = ".local/share/user-places.xbel"; method = "symlink";}
+      { file = ".local/share/user-places.xbel.bak"; method = "symlink";}
+      { file = ".local/share/user-places.tbcache"; method = "symlink";}
+
+      { file = ".config/mimeapps.list"; method = "symlink";}
+      { file = ".config/filetypesrc"; method = "symlink";}
+      { file = ".config/kdeglobals"; method = "symlink";}
 
     ];
   };

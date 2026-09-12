@@ -21,4 +21,14 @@
 
   # we don't need this on a laptop
   systemd.services.NetworkManager-wait-online.enable = false;
+
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  boot.kernelPackages = pkgs.linuxPackages_cachyos-lto-znver4;
+
+
 }

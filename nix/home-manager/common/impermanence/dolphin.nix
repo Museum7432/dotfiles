@@ -61,11 +61,9 @@
 
       { file = ".config/baloofileinformationrc"; method = "symlink";}
 
-      # for remember windows position, we don't need it
-      # ".local/state/dolphinstaterc"
 
       { file = ".config/dolphinrc"; method = "symlink";}
-
+      { file = ".local/state/dolphinstaterc"; method = "symlink";}
 
       { file = ".local/share/user-places.xbel"; method = "symlink";}
       { file = ".local/share/user-places.xbel.bak"; method = "symlink";}

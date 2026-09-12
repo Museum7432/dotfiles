@@ -17,16 +17,15 @@ let
 
     export XDG_CURRENT_DESKTOP=sway
 
-    # if [ -e /dev/dri/renderD128 ] && ${pkgs.vulkan-tools}/bin/vulkaninfo --summary >/dev/null 2>&1; then
-    #   # export WLR_RENDERER=vulkan
+    if lsmod | grep amdgpu >/dev/null 2>&1; then
+      export WLR_RENDERER=vulkan
 
-    #   # needed for running rocm on 780m APU
-    #   # export HSA_OVERRIDE_GFX_VERSION=11.0.1
-    #   # export LLVM_PATH=/opt/rocm/llvm
+      # needed for running rocm on 780m APU
+      # export HSA_OVERRIDE_GFX_VERSION=11.0.1
+      # export LLVM_PATH=/opt/rocm/llvm
 
-    #   # export VDPAU_DRIVER=radeonsi
-
-    # fi
+      export VDPAU_DRIVER=radeonsi
+    fi
 
 
     exec systemd-cat --identifier=sway sway "$@"

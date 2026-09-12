@@ -36,6 +36,7 @@
       # disable the laptop screen if the second screen is detected
       exec "(swaymsg -t get_outputs | grep HDMI-A-1) && swaymsg output eDP-1 disable"
 
+      exec balooctl6 enable
     '';
   };
 

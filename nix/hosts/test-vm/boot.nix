@@ -1,15 +1,11 @@
 { ... }:
 {
-  boot.loader.limine.enable = true;
+  imports = [
+    ../common/boot_loader.nix
+  ];
 
   fileSystems."/nix".neededForBoot = true;
   fileSystems."/home/arch".neededForBoot = true;
   fileSystems."/".neededForBoot = true;
-
-  # secure boot
-  boot.loader.limine.secureBoot = {
-    enable = true;
-    autoGenerateKeys = true;
-  };
 
 }

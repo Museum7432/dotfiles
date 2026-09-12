@@ -4,6 +4,9 @@
     ./warp_vpn.nix
     ./flatpak.nix
     ./sbctl.nix
+    ./upower.nix
+    ./steam.nix
+    ./power_profile_deamon.nix
   ];
 
   # the basics for booting
@@ -22,8 +25,6 @@
 
       { directory = "/var/lib/colord"; user = "colord"; group = "colord"; mode = "u=rwx,g=rx,o="; }
 
-      # battery history
-      "/var/lib/upower"
     ];
     files = [
       "/etc/machine-id"

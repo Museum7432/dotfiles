@@ -39,10 +39,18 @@
       ".cache/google-chrome"
       ".cache/chromium"
       ".cache/rofi"
+      ".cache/radv_builtin_shaders"
 
       # we might not need to store restic cache
       # ".cache/restic"
     ];
   };
 
+  # will sort these latter
+  home.persistence."/persist/misc" = {
+    directories = [
+      ".config/dconf"
+      ".local/share/applications"
+    ];
+  };
 }

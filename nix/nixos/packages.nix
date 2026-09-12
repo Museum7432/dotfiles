@@ -15,5 +15,8 @@
     tree
     just
     vulkan-tools
+
+    nil
+    nixd
   ];
 }

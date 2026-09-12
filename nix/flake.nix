@@ -30,9 +30,11 @@
     };
 
 
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+
   };
 
-  outputs = { self, nixpkgs, home-manager, disko, plasma-manager, impermanence, ... }@ inputs: {
+  outputs = { self, nixpkgs, home-manager, disko, plasma-manager, impermanence, chaotic, ... }@ inputs: {
 
     nixosConfigurations = {
       vmtest = nixpkgs.lib.nixosSystem {
@@ -47,6 +49,10 @@
           ./users
           home-manager.nixosModules.home-manager
           ./home-manager
+
+          inputs.chaotic.nixosModules.nyx-cache
+          inputs.chaotic.nixosModules.nyx-overlay
+          inputs.chaotic.nixosModules.nyx-registry
           ];
       };
 
@@ -55,6 +61,7 @@
         specialArgs = {inherit inputs;};
 
         modules = [
+
           inputs.impermanence.nixosModules.impermanence
           disko.nixosModules.disko
           ./hosts/laptop
@@ -62,13 +69,13 @@
           ./users
           home-manager.nixosModules.home-manager
           ./home-manager
+
+
+          inputs.chaotic.nixosModules.nyx-cache
+          inputs.chaotic.nixosModules.nyx-overlay
+          inputs.chaotic.nixosModules.nyx-registry
           ];
       };
-
-
-      # since nix decide which flake to use based on hostname
-      DESKTOP-E4VGZPX = self.nixosConfigurations.laptop;
-
     };
 
   };

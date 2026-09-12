@@ -25,17 +25,17 @@
     "pulseaudio",
     "custom/notification"
   ],
-  "wlr/taskbar": {
-    "format": "{icon}",
-    "icon-size": 16,
-    // "icon-theme": "Breeze",
-    "tooltip-format": "{title}",
-    "on-click": "activate",
-    "on-click-middle": "close",
-    "ignore-list": [
-      "kitty"
-    ]
-  },
+  // "wlr/taskbar": {
+  //   "format": "{icon}",
+  //   "icon-size": 16,
+  //   // "icon-theme": "Breeze",
+  //   "tooltip-format": "{title}",
+  //   "on-click": "activate",
+  //   "on-click-middle": "close",
+  //   "ignore-list": [
+  //     "kitty"
+  //   ]
+  // },
   // "systemd-failed-units": {
   //   "system": true,
   //   "user": true,
@@ -148,12 +148,12 @@
     "tooltip-format": "{app}: {title}",
     "rotate": 270
   },
-  "custom/gpu_status": {
-    // check nvidia dgpu power status
-    "exec": "if [ $(cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status | grep active) ]; then echo 󱐋; else echo \"\"; fi",
-    "restart-interval": 2,
-    "format": "{}"
-  },
+  // "custom/gpu_status": {
+  //   // check nvidia dgpu power status
+  //   "exec": "if [ $(cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status | grep active) ]; then echo 󱐋; else echo \"\"; fi",
+  //   "restart-interval": 2,
+  //   "format": "{}"
+  // },
   "privacy": {
     "icon-spacing": 4,
     "icon-size": 10,

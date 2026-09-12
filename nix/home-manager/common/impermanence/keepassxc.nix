@@ -9,8 +9,8 @@
 
     home.persistence."/persist/keepassxc" = {
       directories = [
-        ".local/share/keyrings"
-        ".local/share/pki"
+        # ".local/share/keyrings"
+        # ".local/share/pki"
         ".keepass"
 
       ];

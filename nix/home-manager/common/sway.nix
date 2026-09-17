@@ -12,8 +12,14 @@
   # SWAY
   # copy only the module
   xdg.configFile = {
-    "sway/bindings" = { source = ../../../sway/bindings; recursive = true; };
-    "sway/ui"       = { source = ../../../sway/ui;       recursive = true; };
+    "sway/bindings" = {
+      source = ../../../sway/bindings;
+      recursive = true;
+    };
+    "sway/ui" = {
+      source = ../../../sway/ui;
+      recursive = true;
+    };
   };
 
   wayland.windowManager.sway = {
@@ -37,16 +43,31 @@
       exec "(swaymsg -t get_outputs | grep HDMI-A-1) && swaymsg output eDP-1 disable"
 
       exec balooctl6 enable
+
+
+
+      # pick wallpaper
+
+      set {
+        $fallback_wallpaper ${pkgs.sway-unwrapped}/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png
+
+        $wallpaper_dir ~/Pictures/wallpapers/
+
+        $_wallpaper_dir $(if [[ -d $wallpaper_dir && $(ls $wallpaper_dir) ]]; then echo $wallpaper_dir ;else echo $fallback_wallpaper; fi)
+
+        $wallpaper $(find "$_wallpaper_dir" -maxdepth 1 -type f | shuf -n 1)
+      }
+
+      output * bg $wallpaper fill
+      bindsym $mod+o output * bg $wallpaper fill
     '';
   };
-
 
   # WAYBAR
   programs.waybar = {
     enable = true;
     systemd.enable = true;
   };
-
 
   xdg.configFile."waybar" = {
     source = ../../../waybar;
@@ -78,9 +99,10 @@
   programs.swayr = {
     enable = true;
     systemd.enable = true;
-    settings = {misc.seq_inhibit = false;};
+    settings = {
+      misc.seq_inhibit = false;
+    };
   };
-
 
   # we still need wl-clip-persist to retain the last paste when the app is closed
   services.wl-clip-persist = {
@@ -94,8 +116,10 @@
     systemdTargets = [ "graphical-session.target" ];
 
     extraOptions = [
-      "-max-dedupe-search" "10"
-      "-max-items" "500"
+      "-max-dedupe-search"
+      "10"
+      "-max-items"
+      "500"
     ];
 
     allowImages = true;
@@ -142,6 +166,5 @@
       TimeoutStopSec = 10;
     };
   };
-
 
 }

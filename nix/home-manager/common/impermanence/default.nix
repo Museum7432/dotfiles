@@ -1,4 +1,4 @@
-{...}:{
+{ ... }: {
   imports = [
     ./firefox.nix
     ./dolphin.nix
@@ -11,6 +11,7 @@
     ./chrome.nix
     ./fcitx5.nix
     ./restic.nix
+    ./pixi.nix
   ];
 
   # put these dirs on a different paths for isolation
@@ -43,6 +44,9 @@
 
       # we might not need to store restic cache
       # ".cache/restic"
+
+      # pixi cache
+      ".cache/rattler"
     ];
   };
 

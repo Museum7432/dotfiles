@@ -11,7 +11,6 @@
     ../common/theme.nix
     ../common/impermanence
     ../common/use_wayland.nix
-    ../common/nix-helper.nix
   ];
 
   home.username = "arch";
@@ -25,6 +24,5 @@
 
   # default browser
   home.sessionVariables.BROWSER = "firefox";
-
 
 }

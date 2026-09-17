@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 {
   imports = [
     ./hardware.nix
@@ -6,6 +11,7 @@
     ./boot.nix
     (import ../common/limits.nix { username = "arch"; })
     ../common/only_hibernation.nix
+    ../common/rocm.nix
   ];
 
   system.stateVersion = "26.05";
@@ -22,13 +28,11 @@
   # we don't need this on a laptop
   systemd.services.NetworkManager-wait-online.enable = false;
 
-
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
   };
 
   boot.kernelPackages = pkgs.linuxPackages_cachyos-lto-znver4;
-
 
 }

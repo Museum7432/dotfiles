@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   environment.systemPackages = with pkgs; [
     zsh
@@ -18,5 +23,6 @@
 
     nil
     nixd
+    unzip
   ];
 }

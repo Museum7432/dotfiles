@@ -1,11 +1,21 @@
-{config, lib, pkgs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs.steam = {
     enable = true;
     # remotePlay.open = true;
     # dedicatedServer.openFirewall = true;
     gamescopeSession.enable = true;
-    extraCompatPackages = with pkgs; [ proton-ge-bin mangohud ];
+    extraCompatPackages = [
+      # proton-ge-bin
+      inputs.nixpkgs-unstable.legacyPackages.x86_64-linux.proton-ge-bin
+      pkgs.mangohud
+    ];
   };
 
   programs.gamemode = {

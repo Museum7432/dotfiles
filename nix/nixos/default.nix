@@ -4,11 +4,13 @@
   config,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ./impermanence
     ./sway.nix
     ./packages.nix
+    ./nix-helper.nix
   ];
 
   nixpkgs = {
@@ -26,7 +28,6 @@
     channel.enable = false;
   };
 
-
   security.polkit.enable = true;
   networking.networkmanager.enable = true;
 
@@ -35,9 +36,6 @@
     enable = true;
     powerOnBoot = false;
   };
-
-
-
 
   # sound
   security.rtkit.enable = true;
@@ -50,13 +48,13 @@
     #jack.enable = true;
   };
 
-
   # dolphin fix
-  environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+  environment.etc."xdg/menus/applications.menu".source =
+    "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
   services.udisks2.enable = true;
 
-
   services.gnome.gcr-ssh-agent.enable = true;
 
+  programs.zsh.enable = true;
 }

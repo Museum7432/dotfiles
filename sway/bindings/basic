@@ -253,8 +253,8 @@ bindsym {
     # firefox
     $mod+b exec firefox
 
-    # vscode
-    $mod+c exec vscodium
+    # editor
+    $mod+c exec zeditor
 }
 
 #

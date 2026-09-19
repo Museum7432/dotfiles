@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   environment.systemPackages = [
     pkgs.cloudflare-warp
@@ -9,7 +14,6 @@
     openFirewall = true;
   };
 
-
   environment.persistence."/persist/warp_vpn" = {
     hideMounts = true;
     directories = [
@@ -18,4 +22,7 @@
   };
   # warp-cli will check if the ~/.local/share/warp/accepted-tos.txt file exist
   # we will hardfix it in the home manager
+
+  systemd.services.warp-svc.serviceConfig.LogLevelMax = "warning";
+
 }

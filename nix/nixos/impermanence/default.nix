@@ -13,7 +13,14 @@
   environment.persistence."/persist/system" = {
     hideMounts = true;
     directories = [
-      "/var/log"
+      # retains just the journal
+      {
+        directory = "/var/log/journal";
+        user = "root";
+        group = "systemd-journal";
+        mode = "2755";
+      }
+
       "/var/lib/bluetooth"
       "/var/lib/nixos"
 
@@ -40,5 +47,10 @@
   # no sudo lecture
   security.sudo.extraConfig = ''
     Defaults lecture = never
+  '';
+
+  services.journald.extraConfig = ''
+    SystemMaxUse=300M
+    MaxRetentionSec=1month
   '';
 }

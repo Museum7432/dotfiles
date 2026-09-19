@@ -12,6 +12,7 @@
     ./fcitx5.nix
     ./restic.nix
     ./pixi.nix
+    ./vlc.nix
   ];
 
   # put these dirs on a different paths for isolation

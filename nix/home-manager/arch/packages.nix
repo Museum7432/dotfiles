@@ -5,7 +5,6 @@
     mission-center
     pavucontrol
     profile-cleaner
-    vlc
     nwg-displays
   ];
 }

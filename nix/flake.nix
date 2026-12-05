@@ -32,6 +32,10 @@
     # for proton ge
     nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
+    # pin rocm version since I don't want
+    # to keep downloading it every update
+    nixpkgs-rocm.url = "github:NixOS/nixpkgs/26.05";
+
   };
 
   outputs =

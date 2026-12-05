@@ -3,7 +3,8 @@
   home.packages = with pkgs; [
     kdePackages.dolphin
     kdePackages.qtsvg
-    kdePackages.baloo
+    # disable baloo for now
+    # kdePackages.baloo
     kdePackages.ark
     kdePackages.ffmpegthumbs
     kdePackages.kio-extras
@@ -33,22 +34,22 @@
   # };
 
   # indexing files
-  programs.plasma.configFile."baloofilerc" = {
-    "Basic Settings" = {
-      "Indexing-Enabled" = true;
-    };
-    "General" = {
-      "folders[$e]" = "$HOME/Documents,$HOME/Downloads,$HOME/Pictures,$HOME/Videos";
+  # programs.plasma.configFile."baloofilerc" = {
+  #   "Basic Settings" = {
+  #     "Indexing-Enabled" = true;
+  #   };
+  #   "General" = {
+  #     "folders[$e]" = "$HOME/Documents,$HOME/Downloads,$HOME/Pictures,$HOME/Videos";
 
-      # Everything else under $HOME is excluded
-      "exclude folders[$e]" = "$HOME/";
-    };
-  };
+  #     # Everything else under $HOME is excluded
+  #     "exclude folders[$e]" = "$HOME/";
+  #   };
+  # };
 
   home.persistence."/persist/dolphin" = {
     directories = [
       ".config/session"
-      ".local/share/baloo"
+      # ".local/share/baloo"
       ".local/share/dolphin"
       ".local/share/RecentDocuments"
     ];
@@ -59,19 +60,45 @@
       # and these app won't create those file
       # this manual is unavoidable unless kde apps write their files to thier own folder instead of just dumping it in .congfig
 
-      { file = ".config/baloofileinformationrc"; method = "symlink";}
+      # {
+      #   file = ".config/baloofileinformationrc";
+      #   method = "symlink";
+      # }
 
+      {
+        file = ".config/dolphinrc";
+        method = "symlink";
+      }
+      {
+        file = ".local/state/dolphinstaterc";
+        method = "symlink";
+      }
 
-      { file = ".config/dolphinrc"; method = "symlink";}
-      { file = ".local/state/dolphinstaterc"; method = "symlink";}
+      {
+        file = ".local/share/user-places.xbel";
+        method = "symlink";
+      }
+      {
+        file = ".local/share/user-places.xbel.bak";
+        method = "symlink";
+      }
+      {
+        file = ".local/share/user-places.tbcache";
+        method = "symlink";
+      }
 
-      { file = ".local/share/user-places.xbel"; method = "symlink";}
-      { file = ".local/share/user-places.xbel.bak"; method = "symlink";}
-      { file = ".local/share/user-places.tbcache"; method = "symlink";}
-
-      { file = ".config/mimeapps.list"; method = "symlink";}
-      { file = ".config/filetypesrc"; method = "symlink";}
-      { file = ".config/kdeglobals"; method = "symlink";}
+      {
+        file = ".config/mimeapps.list";
+        method = "symlink";
+      }
+      {
+        file = ".config/filetypesrc";
+        method = "symlink";
+      }
+      {
+        file = ".config/kdeglobals";
+        method = "symlink";
+      }
 
     ];
   };

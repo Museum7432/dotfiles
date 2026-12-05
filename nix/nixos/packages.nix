@@ -24,5 +24,10 @@
     nil
     nixd
     unzip
+    ffmpeg
+
+    clang-tools
+    clang
+    cmake
   ];
 }

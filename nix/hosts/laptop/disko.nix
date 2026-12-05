@@ -29,6 +29,7 @@
               type = "swap";
               resumeDevice = true;
               discardPolicy = "both";
+              priority = 0;
             };
           };
 
@@ -38,17 +39,24 @@
               type = "btrfs";
               extraArgs = [
                 "-f"
-                "-L" "nixos"
+                "-L"
+                "nixos"
               ];
               subvolumes = {
                 "/nix" = {
                   mountpoint = "/nix";
-                  mountOptions = [ "compress=zstd" "noatime" ];
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
                 };
 
                 "/persist" = {
                   mountpoint = "/persist";
-                  mountOptions = [ "compress=zstd" "noatime" ];
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
                 };
               };
             };
@@ -59,12 +67,27 @@
 
     nodev."/" = {
       fsType = "tmpfs";
-      mountOptions = [ "size=25%" "defaults" "mode=755" ];
+      mountOptions = [
+        "size=25%"
+        "defaults"
+        "mode=755"
+      ];
     };
 
     nodev."/home/arch" = {
       fsType = "tmpfs";
-      mountOptions = [ "size=25%" "defaults" "mode=777" ];
+      mountOptions = [
+        "size=25%"
+        "defaults"
+        "mode=777"
+      ];
     };
+  };
+
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+    priority = 100;
   };
 }

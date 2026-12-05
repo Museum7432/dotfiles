@@ -2,7 +2,7 @@
 # will change if I ever use more than one user
 { config, lib, pkgs, ... }:
 let
-  run-restic = pkgs.writeShellScriptBin "run-restic" ''
+  run-backup = pkgs.writeShellScriptBin "run-backup" ''
 
     if pgrep -f 'restic' > /dev/null; then
     echo 'restic is already running...' 1>&2
@@ -29,20 +29,11 @@ let
   '';
 in
 {
-  home.packages = [ run-restic pkgs.restic ];
+  home.packages = [ run-backup pkgs.restic ];
 
   # backup the persist partition instead
   xdg.configFile."restic/restic_include".text = ''
-    /persist/data/home/${config.home.username}/Documents
-    /persist/data/home/${config.home.username}/Music
-    /persist/data/home/${config.home.username}/Others
-    /persist/data/home/${config.home.username}/Pictures
-    /persist/data/home/${config.home.username}/Projects
-    /persist/data/home/${config.home.username}/Videos
-    /persist/data/home/${config.home.username}/Videos
-
-    /persist/data/home/${config.home.username}/.ssh
-    /persist/data/home/${config.home.username}/.gnupg
+    /persist/data/home/${config.home.username}
 
     /persist/firefox/home/${config.home.username}
     /persist/google-chrome/home/${config.home.username}
@@ -68,16 +59,64 @@ in
     /var/run/**
     /data/**
     /dev/**
-    /**/.mozilla/firefox/*/Cache/**
     /**/.git
     /**/__pycache__
     /**/.pixi
     /**/node_modules
     /**/.cache
-    /**/.local
     /**/site-packages
     /**/.cargo
-    /**/.ssh/agent
+    /home/*/.ssh/agent
+
+
+    # google chrome
+    /persist/google-chrome/**/Cache
+    /persist/google-chrome/**/Code Cache
+    /persist/google-chrome/**/GPUCache
+    /persist/google-chrome/**/DawnCache
+    /persist/google-chrome/**/DawnGraphiteCache
+    /persist/google-chrome/**/DawnWebGPUCache
+    /persist/google-chrome/**/Service Worker/CacheStorage
+    /persist/google-chrome/**/WebStorage/*/CacheStorage
+    /persist/google-chrome/**/Service Worker/ScriptCache
+    /persist/google-chrome/**/Shared Dictionary/cache
+    /persist/google-chrome/**/blob_storage
+    /persist/google-chrome/**/ShaderCache
+    /persist/google-chrome/**/GrShaderCache
+    /persist/google-chrome/**/GraphiteDawnCache
+    /persist/google-chrome/**/component_crx_cache
+    /persist/google-chrome/**/extensions_crx_cache
+    /persist/google-chrome/**/Crashpad
+    /persist/google-chrome/**/Safe Browsing
+    /persist/google-chrome/**/OptGuideOnDeviceModel
+    /persist/google-chrome/**/optimization_guide_model_store
+    /persist/google-chrome/**/OnDeviceHeadSuggestModel
+    /persist/google-chrome/**/screen_ai
+    /persist/google-chrome/**/WidevineCdm
+    /persist/google-chrome/**/Singleton*
+
+    # firefox
+    /persist/firefox/**/cache2
+    /persist/firefox/**/startupCache
+    /persist/firefox/**/shader-cache
+    /persist/firefox/**/thumbnails
+    /persist/firefox/**/safebrowsing
+    /persist/firefox/**/storage/temporary
+    /persist/firefox/**/crashes
+    /persist/firefox/**/minidumps
+    /persist/firefox/**/datareporting
+    /persist/firefox/**/saved-telemetry-pings
+    /persist/firefox/**/gmp-gmpopenh264
+    /persist/firefox/**/gmp-widevinecdm
+    /persist/firefox/**/weave/logs
+    /persist/firefox/**/lock
+    /persist/firefox/**/.parentlock
+    /persist/firefox/**/Crash Reports
+    /persist/firefox/**/Pending Pings
+
+
+    # home folder
+    /persist/data/home/arch/Games
   '';
 
 }

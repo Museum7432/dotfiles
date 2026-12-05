@@ -48,4 +48,18 @@
 
   boot.kernelPackages = pkgs.linuxPackages_cachyos-lto-znver4;
   zramSwap.enable = true;
+
+  # external drive for steam games
+  fileSystems."/mnt/external" = {
+    device = "/dev/disk/by-label/external";
+    fsType = "btrfs";
+    options = [
+      "nofail"
+      "x-systemd.automount"
+      "x-systemd.idle-timeout=10min"
+      "x-systemd.device-timeout=5s"
+      "noatime"
+      "compress=zstd"
+    ];
+  };
 }

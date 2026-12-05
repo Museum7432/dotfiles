@@ -25,3 +25,8 @@ vmWithBootLoader: build_vmWithBootLoader run
 
 clean:
     unlink .build/persist; rm -r .build /var/tmp/nixos-vmtest-persist
+
+
+
+update:
+    nix flake update --flake ./nix

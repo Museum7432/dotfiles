@@ -32,6 +32,9 @@
     directories = [
       ".local/share/keyrings"
       ".local/share/pki"
+
+      ".ssh"
+      ".gnupg"
     ];
   };
 }

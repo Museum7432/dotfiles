@@ -13,6 +13,7 @@
     ./restic.nix
     ./pixi.nix
     ./vlc.nix
+    ./thunderbird.nix
   ];
 
   # put these dirs on a different paths for isolation
@@ -26,9 +27,6 @@
       "Pictures"
       "Projects"
       "Videos"
-
-      ".ssh"
-      ".gnupg"
     ];
   };
 
@@ -48,6 +46,8 @@
 
       # pixi cache
       ".cache/rattler"
+
+      ".cache/thunderbird"
     ];
   };
 

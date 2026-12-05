@@ -11,6 +11,7 @@
     ./sway.nix
     ./packages.nix
     ./nix-helper.nix
+    ./printing.nix
   ];
 
   nixpkgs = {

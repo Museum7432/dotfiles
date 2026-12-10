@@ -58,4 +58,7 @@
   services.gnome.gcr-ssh-agent.enable = true;
 
   programs.zsh.enable = true;
+
+  # the udev rule needed for dolphin to open android phone
+  services.udev.packages = [ pkgs.libmtp.out ];
 }

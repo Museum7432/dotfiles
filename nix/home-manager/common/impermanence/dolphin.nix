@@ -7,9 +7,12 @@
     # kdePackages.baloo
     kdePackages.ark
     kdePackages.ffmpegthumbs
+    kdePackages.kio
+    kdePackages.kio-fuse
     kdePackages.kio-extras
     kdePackages.kimageformats
     kdePackages.kdegraphics-thumbnailers
+    libmtp
   ];
 
   programs.plasma.enable = true;

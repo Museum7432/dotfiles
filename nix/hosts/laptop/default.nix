@@ -13,6 +13,7 @@
     (import ../common/limits.nix { username = "arch"; })
     ../common/only_hibernation.nix
     ../common/rocm.nix
+    ../common/ddcci.nix
   ];
 
   system.stateVersion = "26.05";

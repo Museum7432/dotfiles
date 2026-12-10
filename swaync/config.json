@@ -2,7 +2,7 @@
   "$schema": "/etc/xdg/swaync/configSchema.json",
   "positionX": "right",
   "positionY": "bottom",
-  "control-center-positionY":"top",
+  "control-center-positionY": "top",
   "control-center-margin-top": 0,
   "control-center-margin-bottom": 0,
   "control-center-margin-right": 0,
@@ -40,7 +40,8 @@
     "title",
     "notifications",
     "dnd",
-    "backlight",
+    "backlight#laptop",
+    "backlight#lg",
     "volume",
     "mpris"
   ],
@@ -57,10 +58,13 @@
       "image-size": 96,
       "image-radius": 12
     },
-    "backlight": {
-      "label": "󰛨",
-      "device": "amdgpu_bl1",
-      "min": 10
+    "backlight#laptop": {
+      "label": "󰌢",
+      "device": "amdgpu_bl1"
+    },
+    "backlight#lg": {
+      "label": "󰍹",
+      "device": "ddcci3"
     },
     "volume": {
       "label": ""

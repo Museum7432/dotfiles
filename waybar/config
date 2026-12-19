@@ -1,7 +1,9 @@
 {
+  // for testing
+  // "reload_style_on_change": true,
   "position": "right", // Waybar position (top|bottom|left|right)
   // "height": 20, // Waybar height (to be removed for auto height),
-  "width": 26,
+  // "width": 26,
   // Choose the order of the modules
   "modules-left": [
     "idle_inhibitor",
@@ -193,8 +195,9 @@
     "escape": true
   },
   "custom/warp": {
-    "exec": "if warp-cli status | grep Connected; then echo \"<span color='#008000'><b></b></span>\"; else echo \"<span color='#800000'><b></b></span>\"; fi",
-    "on-click": "if warp-cli status | grep Connected; then warp-cli disconnect; else warp-cli connect; fi",
-    "restart-interval": 2
+    "exec": "if warp-cli status | grep -q Connected; then echo \"<span color='#008000'><b></b></span>\"; else echo \"<span color='#800000'><b></b></span>\"; fi",
+    "on-click": "warp-cli status | grep -q Connected && warp-cli disconnect || warp-cli connect; pkill -RTMIN+8 waybar",
+    "interval": 10,
+    "signal": 8
   }
 }

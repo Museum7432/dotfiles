@@ -49,8 +49,8 @@
     Defaults lecture = never
   '';
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=300M
-    MaxRetentionSec=1month
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "300M";
+    MaxRetentionSec = "1month";
+  };
 }

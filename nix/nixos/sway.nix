@@ -80,7 +80,7 @@ in
 
     settings = {
       default_session = {
-        command = "${pkgs.greetd.greetd}/bin/agreety --cmd sway-run";
+        command = "${pkgs.greetd}/bin/agreety --cmd sway-run";
         user = "greeter";
       };
 

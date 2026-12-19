@@ -8,7 +8,6 @@
 
   home.packages = with pkgs; [
     seahorse
-    gcr
   ];
 
   services.gnome-keyring = {
